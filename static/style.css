@@ -30,47 +30,59 @@ html.kagi-dark .kagi-summary {
   margin: 0 0 0.7em;
 }
 
-/* Light theme: black button, white text */
+/* Light theme: near-black button, white text and icon */
 .kagi-summary .kagi-actions a.btn {
   display: inline-flex;
   align-items: center;
+  gap: 0.4em;
   margin: 0;
-  padding: 0.35em 0.95em;
-  border: 1px solid #000;
-  border-radius: 999px;
-  background: #000;
+  padding: 0.75em 1.1em;
+  border: 1px solid #18181b;
+  border-radius: 8px;
+  background: #18181b;
   color: #fff;
   font-family: inherit;
-  font-size: 0.9em;
+  font-size: 0.95em;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+/* Send icon after the Summarise label only, drawn with a mask so it takes the text colour */
+.kagi-summary .kagi-actions a.btn:first-child::after {
+  content: "";
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 3 3 9-3 9 19-9Z'/%3E%3Cpath d='M6 12h16'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 3 3 9-3 9 19-9Z'/%3E%3Cpath d='M6 12h16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .kagi-summary .kagi-actions a.btn:hover {
-  background: #333;
-  border-color: #333;
+  background: #2e2e33;
+  border-color: #2e2e33;
   color: #fff;
 }
 
 .kagi-summary .kagi-actions a.btn:focus-visible {
-  outline: 2px solid #000;
+  outline: 2px solid #18181b;
   outline-offset: 2px;
 }
 
-/* Dark theme (class set on <html> by script.js): white button, black text */
+/* Dark theme (class set on <html> by script.js): white button, near-black text and icon */
 html.kagi-dark .kagi-summary .kagi-actions a.btn {
   background: #fff;
   border-color: #fff;
-  color: #000;
+  color: #18181b;
 }
 
 html.kagi-dark .kagi-summary .kagi-actions a.btn:hover {
-  background: #ddd;
-  border-color: #ddd;
-  color: #000;
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+  color: #18181b;
 }
 
 html.kagi-dark .kagi-summary .kagi-actions a.btn:focus-visible {
