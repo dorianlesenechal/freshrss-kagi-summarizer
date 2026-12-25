@@ -2,52 +2,62 @@
 
 class KagiSummarizerExtension extends Minz_Extension {
   public function init() {
+    parent::init();
     $this->registerTranslates();
-    $this->registerHook('entry_before_display', [$this, 'addSummarizeButton']);
-    Minz_View::appendScript($this->getFileUrl('script.js', 'js'), false, false, false);
-    Minz_View::appendStyle($this->getFileUrl('style.css', 'css'));
-    Minz_View::appendScript(_url('kagiSummarizer', 'kagiStrings'), false, true, false);
     $this->registerViews();
     $this->registerController('kagiSummarizer');
+    $this->registerHook(Minz_HookType::EntryBeforeDisplay, [$this, 'addSummarizeButton']);
+    Minz_View::appendStyle($this->getFileUrl('style.css'));
+    Minz_View::appendScript($this->getFileUrl('script.js'), defer: false, async: false);
+    Minz_View::appendScript(Minz_Url::display(['c' => 'kagiSummarizer', 'a' => 'kagiStrings']), defer: true, async: false);
   }
 
   public function handleConfigureAction() {
-    if (Minz_Request::isPost()) {
-      $kagi_token = Minz_Request::param('kagi_token', '');
-      $prefix = 'https://kagi.com/search?token=';
-      if (substr($kagi_token, 0, strlen($prefix)) == $prefix) {
-        $kagi_token = substr($kagi_token, strlen($prefix));
-      }
-      FreshRSS_Context::$user_conf->kagi_token = $kagi_token;
-      FreshRSS_Context::$user_conf->kagi_language = Minz_Request::param('kagi_language', '');
-      FreshRSS_Context::$user_conf->save();
+    parent::handleConfigureAction();
+    if (!Minz_Request::isPost()) {
+      return;
     }
+
+    $kagi_token = Minz_Request::paramString('kagi_token', plaintext: true);
+    $prefix = 'https://kagi.com/search?token=';
+    if (str_starts_with($kagi_token, $prefix)) {
+      $kagi_token = substr($kagi_token, strlen($prefix));
+    }
+
+    $conf = FreshRSS_Context::userConf();
+    $conf->kagi_token = $kagi_token;
+    $conf->kagi_language = Minz_Request::paramString('kagi_language');
+    $conf->save();
   }
 
   public function addSummarizeButton(FreshRSS_Entry $entry): FreshRSS_Entry {
-    $this->registerTranslates();
-    $url_summary = Minz_Url::display(array(
+    $url_summary = Minz_Url::display([
       'c' => 'kagiSummarizer',
       'a' => 'summarize',
-      'params' => array(
+      'params' => [
         'id' => $entry->id(),
         'type' => 'summary',
-      )));
-    $url_key_moments = Minz_Url::display(array(
+      ],
+    ]);
+    $url_key_moments = Minz_Url::display([
       'c' => 'kagiSummarizer',
       'a' => 'summarize',
-      'params' => array(
+      'params' => [
         'id' => $entry->id(),
         'type' => 'takeaway',
-      )));
+      ],
+    ]);
     $entry->_content(
-      '<div class="kagi-summary"><a class="btn" href="' . $url_summary .'">'
-      . _t('ext.kagiSummarizer.ui.summarize_button') . '</a>'
-      . '<a class="btn" href="' . $url_key_moments . '">'
-      . _t('ext.kagiSummarizer.ui.key_moments_button') . '</a>'
-      . '<p class="kagi-status hidden alert"></p>'
-      . '<blockquote class="kagi-content hidden"></blockquote></div>'
-      . $entry->content());
+      '<div class="kagi-summary">'
+      . '<div class="kagi-actions">'
+      . '<a class="btn" href="' . $url_summary . '">' . _t('ext.kagiSummarizer.ui.summarize_button') . '</a>'
+      . '<a class="btn" href="' . $url_key_moments . '">' . _t('ext.kagiSummarizer.ui.key_moments_button') . '</a>'
+      . '</div>'
+      . '<p class="kagi-status hidden alert" role="status"></p>'
+      . '<div class="kagi-content hidden"></div>'
+      . '</div>'
+      . $entry->content()
+    );
     return $entry;
   }
 }
