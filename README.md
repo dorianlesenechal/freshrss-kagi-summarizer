@@ -1,14 +1,12 @@
 ## Credits
 
-This is a fork from [https://code.sitosis.com/rudism/freshrss-kagi-summarizer](https://code.sitosis.com/rudism/freshrss-kagi-summarizer). Many thanks to Rudis Muiznieks for this awesome FreshRSS extension! I forked the repository to:
+This is a fork from henry40408's original fork of the extension. I forked the repository to update it with new freshness realises and improve the UI
 
-- Figure out how a FreshRSS extension works.
-- Add Chinese (Traditional) as a target language.
+DISCLAIMER : I used Claude to update it automatically and have very little credit in any edit to the extension. This code is furthermore unchecked beyond it working in my FreshRSS install.
 
 ## Tracking Upstream
 
-- The main branch of this repository will be kept synchronized with the main branch of the original as soon as possible.
-- The version will be `[original version]-[derived version]`, e.g., 0.2-7 means the seventh version derived from 0.2 of the original repository.
+- The main branch of this repository will not be kept synchronised ad the original repo is archived.
 
 ---
 
@@ -20,7 +18,7 @@ You will need a [Kagi](https://kagi.com) account so that you can configure the e
 
 ## Installation
 
-1. Download the [latest release](https://code.sitosis.com/rudism/freshrss-kagi-summarizer/releases/latest).
+1. Download the [latest release]
 2. Extract and upload it to the `extensions` folder of your FreshRSS installation.
 3. Enable the extension in FreshRSS.
 4. Go to your [Kagi Account Settings](https://kagi.com/settings?p=user_details) and copy your "Session Link."
