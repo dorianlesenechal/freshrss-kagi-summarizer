@@ -1,6 +1,6 @@
 ## Credits
 
-This is a fork from henry40408's original fork of the extension. I forked the repository to update it with new freshness realises and improve the UI
+This is a fork from henry40408's original fork of the extension. I forked the repository to update it with new freshness releases and improve the UI
 
 DISCLAIMER : I used Claude to update it automatically and have very little credit in any edit to the extension. This code is furthermore unchecked beyond it working in my FreshRSS install.
 
