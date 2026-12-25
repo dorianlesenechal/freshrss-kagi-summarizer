@@ -24,15 +24,16 @@
   margin: 0 0 0.7em;
 }
 
+/* Light theme: black button, white text */
 .kagi-summary .kagi-actions a.btn {
   display: inline-flex;
   align-items: center;
   margin: 0;
   padding: 0.35em 0.95em;
-  border: 1px solid rgba(127, 127, 127, 0.45);
+  border: 1px solid #000;
   border-radius: 999px;
-  background: transparent;
-  color: inherit;
+  background: #000;
+  color: #fff;
   font-family: inherit;
   font-size: 0.9em;
   font-weight: 500;
@@ -43,13 +44,31 @@
 }
 
 .kagi-summary .kagi-actions a.btn:hover {
-  background: rgba(127, 127, 127, 0.12);
-  border-color: rgba(127, 127, 127, 0.7);
+  background: #333;
+  border-color: #333;
+  color: #fff;
 }
 
 .kagi-summary .kagi-actions a.btn:focus-visible {
-  outline: 2px solid rgba(127, 127, 127, 0.6);
+  outline: 2px solid #000;
   outline-offset: 2px;
+}
+
+/* Dark theme (class set on <html> by script.js): white button, black text */
+html.kagi-dark .kagi-summary .kagi-actions a.btn {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+html.kagi-dark .kagi-summary .kagi-actions a.btn:hover {
+  background: #ddd;
+  border-color: #ddd;
+  color: #000;
+}
+
+html.kagi-dark .kagi-summary .kagi-actions a.btn:focus-visible {
+  outline-color: #fff;
 }
 
 .kagi-summary.kagi-loading .kagi-actions a.btn {
@@ -77,6 +96,21 @@
 
 .kagi-summary .kagi-content li {
   margin: 0 0 0.4em;
+}
+
+.kagi-summary .kagi-content strong {
+  font-weight: 700;
+}
+
+.kagi-summary .kagi-content em {
+  font-style: italic;
+}
+
+/* Headings and title lines from the summary */
+.kagi-summary .kagi-content .kagi-title {
+  margin: 0 0 0.5em;
+  font-size: 1.05em;
+  font-weight: 700;
 }
 
 .kagi-summary .kagi-content > :last-child {
