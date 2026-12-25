@@ -1,7 +1,84 @@
-div.kagi-summary { margin: 1em 0; }
-div.kagi-summary blockquote { margin-top: 1em; }
-div.kagi-summary a { transform: scale(0.8); }
-div.kagi-summary.kagi-loading a { opacity: 0.5; }
-div.kagi-summary.kagi-loading a:hover { color: inherit; background-color: inherit; }
-div.kagi-summary.kagi-loading a:active { color: inherit; background-color: inherit; }
-div.kagi-summary .hidden { display: none; }
+/* Kagi summarizer: a bordered box with two buttons, then the summary */
+
+.kagi-summary {
+  box-sizing: border-box;
+  margin: 0.75em 0 1em;
+  padding: 0.8em 0.9em;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.kagi-summary .hidden {
+  display: none !important;
+}
+
+.kagi-summary .kagi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 0.7em;
+}
+
+.kagi-summary .kagi-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.35em 0.95em;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.kagi-summary .kagi-actions a.btn:hover {
+  background: rgba(127, 127, 127, 0.12);
+  border-color: rgba(127, 127, 127, 0.7);
+}
+
+.kagi-summary .kagi-actions a.btn:focus-visible {
+  outline: 2px solid rgba(127, 127, 127, 0.6);
+  outline-offset: 2px;
+}
+
+.kagi-summary.kagi-loading .kagi-actions a.btn {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.kagi-summary .kagi-status {
+  margin: 0 0 0.6em;
+  padding: 0.4em 0.7em;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+.kagi-summary .kagi-content p,
+.kagi-summary .kagi-content ul,
+.kagi-summary .kagi-content ol {
+  margin: 0 0 0.6em;
+}
+
+.kagi-summary .kagi-content ul,
+.kagi-summary .kagi-content ol {
+  padding-left: 1.4em;
+}
+
+.kagi-summary .kagi-content li {
+  margin: 0 0 0.4em;
+}
+
+.kagi-summary .kagi-content > :last-child {
+  margin-bottom: 0;
+}
