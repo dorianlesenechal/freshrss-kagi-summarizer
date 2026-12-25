@@ -6,10 +6,16 @@
   padding: 0.8em 0.9em;
   border: 1px solid rgba(127, 127, 127, 0.35);
   border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   background: transparent;
   color: inherit;
   font-size: 0.95em;
   line-height: 1.5;
+}
+
+/* Dark theme: a black shadow barely shows, so use a stronger one */
+html.kagi-dark .kagi-summary {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .kagi-summary .hidden {
